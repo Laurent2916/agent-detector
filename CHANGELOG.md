@@ -1,3 +1,9 @@
+Unreleased
+----------
+
+This release adds support for detecting Mistral Vibe via the `VIBE_SESSION`
+environment variable, which Vibe sets on every command it runs.
+
 2.0.0 - 2026-09-02
 ------------------
 

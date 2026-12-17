@@ -21,6 +21,7 @@ AgentName = Literal[
     "grok",
     "grok-bot",
     "kiro",
+    "mistral-vibe",
     "opencode",
     "pi",
     "replit",
@@ -42,6 +43,7 @@ KNOWN_AGENTS: frozenset[AgentName] = frozenset(
         "grok",
         "grok-bot",
         "kiro",
+        "mistral-vibe",
         "opencode",
         "pi",
         "replit",
@@ -121,6 +123,12 @@ def detect_agent(
 
     if values.get("AUGMENT_AGENT"):
         candidates.append(DetectionResult("augment-cli", "medium", "environment", "AUGMENT_AGENT"))
+
+    # Mistral Vibe injects VIBE_SESSION=1 into every command it runs
+    # (vibe/core/utils/shell.py), so it specifically marks Vibe-spawned
+    # processes.
+    if values.get("VIBE_SESSION"):
+        candidates.append(DetectionResult("mistral-vibe", "high", "environment", "VIBE_SESSION"))
 
     # Cowork and Claude Code share ambient Claude markers. Check Cowork first.
     if values.get("CLAUDE_CODE_IS_COWORK"):

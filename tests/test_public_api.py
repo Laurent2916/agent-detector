@@ -32,6 +32,7 @@ def test_known_agents_are_stable() -> None:
             "grok",
             "grok-bot",
             "kiro",
+            "mistral-vibe",
             "opencode",
             "pi",
             "replit",

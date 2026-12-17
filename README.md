@@ -124,6 +124,7 @@ detection, the identity is informational and any HTTP client can send it.
 | Cursor CLI | `CURSOR_AGENT`, `CURSOR_EXTENSION_HOST_ROLE=agent-exec` | high / medium |
 | Grok | `GROK_SESSION_ID`, `GROK_AGENT` | high / medium |
 | Grok Bot | `CURSOR_AGENT` + `SAND_BOX_BOOT_ID` + `SAND_BOX_STORE_ID` (all required) | high |
+| Mistral Vibe | `VIBE_SESSION` | high |
 | Kiro | `TERM_PROGRAM=kiro` | low |
 | Pi | `.pi/agent` entry in `PATH` | medium |
 | Replit | `REPL_ID` | low |

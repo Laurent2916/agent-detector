@@ -44,6 +44,10 @@ from agent_detector import DetectionResult, detect_agent
             DetectionResult("augment-cli", "medium", "environment", "AUGMENT_AGENT"),
         ),
         (
+            {"VIBE_SESSION": "1"},
+            DetectionResult("mistral-vibe", "high", "environment", "VIBE_SESSION"),
+        ),
+        (
             {"CLAUDE_CODE_IS_COWORK": "1"},
             DetectionResult("cowork", "high", "environment", "CLAUDE_CODE_IS_COWORK"),
         ),
@@ -110,6 +114,7 @@ def test_detects_agent(environment: dict[str, str], expected: DetectionResult) -
         {"AI_AGENT": "a" * 65},
         {"AI_AGENT": "custom-agent"},
         {"AGENT": "other"},
+        {"VIBE_SESSION": ""},
         {"OPENCODE_CLIENT": "opencode"},
         {"OPENCODE_CALLER": "vscode"},
         {"CURSOR_EXTENSION_HOST_ROLE": "worker"},
